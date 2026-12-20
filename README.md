@@ -78,8 +78,3 @@ Live demo: Not deployed. See [deployment/README.md](deployment/README.md) for de
 - [Manual test plan](tests/manual-test-plan.md)
 - [Deployment notes](deployment/README.md)
 - [Wireframes](docs/Wireframes/FitTracker.pdf) and [Mockups](docs/Mockups/FitTracker.pdf)
-
-
-## Submission checklist
-
-See [docs/FINAL-SUBMISSION-CHECKLIST.md](docs/FINAL-SUBMISSION-CHECKLIST.md) for the remaining local verification and submission steps.
