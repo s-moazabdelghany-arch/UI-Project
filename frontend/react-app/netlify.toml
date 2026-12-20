@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The app uses client-side routes (/dashboard, /exercises/3, ...), so every path must serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

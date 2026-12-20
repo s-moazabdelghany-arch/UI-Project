@@ -1,0 +1,271 @@
+{
+  "exercises": [
+    {
+      "id": 1,
+      "name": "Barbell Bench Press",
+      "muscle": "Chest",
+      "equipment": "Barbell",
+      "difficulty": "Intermediate",
+      "steps": [
+        "Lie flat on the bench with eyes under the bar and feet planted firmly on the floor.",
+        "Grip the bar slightly wider than shoulder-width and unrack with locked elbows.",
+        "Lower the bar under control to mid-chest while keeping shoulder blades retracted.",
+        "Press back up smoothly to lockout without bouncing off the chest."
+      ],
+      "safetyTips": [
+        "Use a spotter or safety pins when lifting heavy loads.",
+        "Keep wrists stacked over forearms rather than bending far backward."
+      ],
+      "image": "/images/chest.svg"
+    },
+    {
+      "id": 2,
+      "name": "Pull-Ups",
+      "muscle": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Intermediate",
+      "steps": [
+        "Grip the pull-up bar slightly wider than shoulder-width with palms facing away.",
+        "Start from a dead hang with shoulders engaged and core braced.",
+        "Pull your chest up toward the bar by driving elbows down and back.",
+        "Lower yourself with control back to a full hang."
+      ],
+      "safetyTips": [
+        "Avoid swinging or kipping unless intentionally training dynamic movement.",
+        "Keep your neck neutral rather than craning your chin over the bar."
+      ],
+      "image": "/images/back.svg"
+    },
+    {
+      "id": 3,
+      "name": "Barbell Back Squat",
+      "muscle": "Legs",
+      "equipment": "Barbell",
+      "difficulty": "Intermediate",
+      "steps": [
+        "Position the bar across your upper traps and unrack with a tight upper back.",
+        "Set your feet shoulder-width apart with toes slightly pointed out.",
+        "Sit hips back and bend knees to lower until thighs are at least parallel to the floor.",
+        "Drive through mid-foot to stand back up while keeping your torso braced."
+      ],
+      "safetyTips": [
+        "Set safety bars in the rack before starting heavy sets.",
+        "Track knees in line with your toes and avoid excessive lower-back rounding."
+      ],
+      "image": "/images/legs.svg"
+    },
+    {
+      "id": 4,
+      "name": "Incline Dumbbell Press",
+      "muscle": "Chest",
+      "equipment": "Dumbbells",
+      "difficulty": "Beginner",
+      "steps": [
+        "Set an adjustable bench to a 30–45 degree incline and sit back with dumbbells on your thighs.",
+        "Press the dumbbells up to starting position above your upper chest.",
+        "Lower both dumbbells under control until elbows reach roughly bench level.",
+        "Press back up smoothly without clanking the dumbbells at the top."
+      ],
+      "safetyTips": [
+        "Keep your lower back naturally supported without lifting hips off the seat.",
+        "Control the descent so shoulder joints stay stable."
+      ],
+      "image": "/images/chest.svg"
+    },
+    {
+      "id": 5,
+      "name": "Seated Cable Row",
+      "muscle": "Back",
+      "equipment": "Cable Machine",
+      "difficulty": "Beginner",
+      "steps": [
+        "Sit upright with feet braced on the footrests and knees slightly bent.",
+        "Grab the handle with a neutral or close grip and sit tall with engaged core.",
+        "Pull the handle toward your lower ribs while squeezing shoulder blades together.",
+        "Extend arms forward slowly without letting your lower back round."
+      ],
+      "safetyTips": [
+        "Avoid jerking your torso backward to yank the weight.",
+        "Maintain steady breathing on each rep."
+      ],
+      "image": "/images/back.svg"
+    },
+    {
+      "id": 6,
+      "name": "Rowing Machine Intervals",
+      "muscle": "Cardio",
+      "equipment": "Rower",
+      "difficulty": "Beginner",
+      "steps": [
+        "Strap your feet in securely and hold the handle with arms extended.",
+        "Drive strongly with your legs first, then lean back slightly and pull the handle to lower ribs.",
+        "Reverse smoothly: extend arms, hinge forward from hips, then slide the seat back.",
+        "Alternate high-effort bursts with steady recovery paces."
+      ],
+      "safetyTips": [
+        "Keep your spine neutral and avoid rounding your upper back at the catch.",
+        "Start at a comfortable damper setting and focus on smooth stroke rhythm."
+      ],
+      "image": "/images/cardio.svg"
+    },
+    {
+      "id": 7,
+      "name": "Push-Ups",
+      "muscle": "Chest",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "image": "/images/chest.svg",
+      "steps": [
+        "Place hands slightly wider than shoulders with a straight line from head to heels.",
+        "Lower your chest to just above the floor.",
+        "Press back up until your arms are straight."
+      ],
+      "safetyTips": [
+        "Keep your core tight so your hips do not sag.",
+        "Stop if you feel pain in your wrists or shoulders."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bent-Over Barbell Row",
+      "muscle": "Back",
+      "equipment": "Barbell",
+      "difficulty": "Advanced",
+      "image": "/images/back.svg",
+      "steps": [
+        "Hinge at the hips with a flat back and the bar hanging below your knees.",
+        "Pull the bar toward your lower ribs.",
+        "Lower the bar with control."
+      ],
+      "safetyTips": [
+        "Do not round your lower back.",
+        "Use a weight you can control for every rep."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Walking Lunges",
+      "muscle": "Legs",
+      "equipment": "Dumbbells",
+      "difficulty": "Beginner",
+      "image": "/images/legs.svg",
+      "steps": [
+        "Hold a dumbbell in each hand and stand tall.",
+        "Step forward and lower until both knees are bent about 90 degrees.",
+        "Push through the front foot and step into the next lunge."
+      ],
+      "safetyTips": [
+        "Keep your front knee in line with your toes.",
+        "Take a clear path so you do not trip."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Romanian Deadlift",
+      "muscle": "Legs",
+      "equipment": "Barbell",
+      "difficulty": "Advanced",
+      "image": "/images/legs.svg",
+      "steps": [
+        "Stand holding the bar at hip height with soft knees.",
+        "Push your hips back and slide the bar down your thighs.",
+        "Squeeze your glutes to stand back up."
+      ],
+      "safetyTips": [
+        "Keep the bar close to your legs.",
+        "Stop lowering when your back starts to round."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Burpees",
+      "muscle": "Cardio",
+      "equipment": "Bodyweight",
+      "difficulty": "Intermediate",
+      "image": "/images/cardio.svg",
+      "steps": [
+        "Squat down and place your hands on the floor.",
+        "Jump your feet back into a plank and do one push-up.",
+        "Jump your feet in and jump up with arms overhead."
+      ],
+      "safetyTips": [
+        "Land softly on the balls of your feet.",
+        "Slow down if your form breaks."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Mountain Climbers",
+      "muscle": "Cardio",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "image": "/images/cardio.svg",
+      "steps": [
+        "Start in a high plank with hands under shoulders.",
+        "Drive one knee toward your chest, then switch legs quickly.",
+        "Keep your hips low and breathe steadily."
+      ],
+      "safetyTips": [
+        "Keep your wrists stacked under your shoulders.",
+        "Rest when you can no longer hold a straight back."
+      ]
+    }
+  ],
+  "workouts": [
+    {
+      "id": 1,
+      "name": "Upper Body Push",
+      "targetMuscles": "Chest, Shoulders & Triceps",
+      "completions": 2,
+      "exercises": [
+        {
+          "id": 2,
+          "name": "Incline Dumbbell Press",
+          "sets": "3",
+          "reps": "10-12",
+          "target": "28"
+        },
+        {
+          "id": 1,
+          "name": "Barbell Bench Press",
+          "sets": "4",
+          "reps": "8-10",
+          "target": "80"
+        },
+        {
+          "id": 3,
+          "name": "Exercise 3",
+          "sets": "3",
+          "reps": "10-12",
+          "target": ""
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": 1,
+      "workoutId": 1,
+      "workoutName": "Upper Body Push",
+      "exercises": 2,
+      "setsCompleted": 7,
+      "date": "2026-12-01T18:00:00.000Z"
+    },
+    {
+      "workoutId": 1,
+      "workoutName": "Upper Body Push",
+      "exercises": 2,
+      "setsCompleted": 7,
+      "date": "2026-12-20T19:03:23.856Z",
+      "id": 2
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Demo User",
+      "email": "demo@fittracker.app",
+      "password": "demo123"
+    }
+  ]
+}

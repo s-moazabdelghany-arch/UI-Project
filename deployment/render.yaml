@@ -1,0 +1,10 @@
+# Render "Blueprint" for the mock API (JSON Server). Put a copy of this file in the ROOT of the
+# GitHub repository, or just create a Web Service by hand with the same settings (see README.md).
+services:
+  - type: web
+    name: fittrack-mock-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run start:prod
+    plan: free

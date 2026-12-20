@@ -2,21 +2,36 @@ import { useState } from 'react'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import FormField from '../components/FormField'
+import { findUserByEmail } from '../api/authApi'
 
 export default function Login({ onSwitchToSignUp, onBackToLanding, onAuthSuccess }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [statusMessage, setStatusMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!email.trim() || !password.trim()) {
       setStatusMessage('Please enter both your email and password.')
       return
     }
-    setStatusMessage(`Signed in as ${email}.`)
-    if (onAuthSuccess) {
-      onAuthSuccess({ email })
+
+    setLoading(true)
+    setStatusMessage('')
+    try {
+      const user = await findUserByEmail(email)
+      if (!user || user.password !== password) {
+        setStatusMessage('Incorrect email or password.')
+        return
+      }
+      if (onAuthSuccess) {
+        onAuthSuccess({ name: user.name, email: user.email })
+      }
+    } catch (err) {
+      setStatusMessage(err.message)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -67,8 +82,8 @@ export default function Login({ onSwitchToSignUp, onBackToLanding, onAuthSuccess
               </div>
             )}
 
-            <Button type="submit" className="w-full mt-2">
-              Log In
+            <Button type="submit" className="w-full mt-2" disabled={loading}>
+              {loading ? 'Signing in...' : 'Log In'}
             </Button>
           </form>
 
@@ -88,4 +103,4 @@ export default function Login({ onSwitchToSignUp, onBackToLanding, onAuthSuccess
       </div>
     </div>
   )
-}
+}

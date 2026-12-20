@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import FormField from '../components/FormField'
+import { findUserByEmail, createUser } from '../api/authApi'
 
 export default function SignUp({ onSwitchToLogin, onBackToLanding, onAuthSuccess }) {
   const [name, setName] = useState('')
@@ -9,20 +10,42 @@ export default function SignUp({ onSwitchToLogin, onBackToLanding, onAuthSuccess
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [statusMessage, setStatusMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!name.trim() || !email.trim() || !password.trim()) {
       setStatusMessage('Please fill in your name, email, and password.')
+      return
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setStatusMessage('Please enter a valid email address.')
+      return
+    }
+    if (password.length < 6) {
+      setStatusMessage('Password must be at least 6 characters.')
       return
     }
     if (password !== confirmPassword) {
       setStatusMessage('Passwords do not match.')
       return
     }
-    setStatusMessage(`Account created for ${name} (${email}).`)
-    if (onAuthSuccess) {
-      onAuthSuccess({ name, email })
+
+    setLoading(true)
+    setStatusMessage('')
+    try {
+      if (await findUserByEmail(email)) {
+        setStatusMessage('An account with this email already exists.')
+        return
+      }
+      const user = await createUser({ name, email, password })
+      if (onAuthSuccess) {
+        onAuthSuccess({ name: user.name, email: user.email })
+      }
+    } catch (err) {
+      setStatusMessage(err.message)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -89,8 +112,8 @@ export default function SignUp({ onSwitchToLogin, onBackToLanding, onAuthSuccess
               </div>
             )}
 
-            <Button type="submit" className="w-full mt-2">
-              Create Account
+            <Button type="submit" className="w-full mt-2" disabled={loading}>
+              {loading ? 'Creating account...' : 'Create Account'}
             </Button>
           </form>
 
@@ -110,4 +133,4 @@ export default function SignUp({ onSwitchToLogin, onBackToLanding, onAuthSuccess
       </div>
     </div>
   )
-}
+}

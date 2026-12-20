@@ -4,6 +4,8 @@ export default function Button({
   variant = 'primary',
   className = '',
   onClick,
+  disabled = false,
+  ...rest // aria-label, title, etc.
 }) {
   const variants = {
     primary: 'bg-orange-500 text-white hover:bg-orange-600',
@@ -22,7 +24,9 @@ export default function Button({
     <button
       type={type}
       onClick={onClick}
-      className={`${baseStyle} ${variants[variant] || variants.primary} ${className}`}
+      disabled={disabled}
+      className={`${baseStyle} ${variants[variant] || variants.primary} ${className} disabled:opacity-50 disabled:cursor-not-allowed`}
+      {...rest}
     >
       {children}
     </button>

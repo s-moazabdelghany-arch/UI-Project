@@ -92,4 +92,4 @@ export default function Landing({ onGetStarted, onLogin, onExploreDemo }) {
       </footer>
     </div>
   )
-}
+}

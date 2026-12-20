@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Lets Tailwind's dark: utilities follow the "dark" class on <html> (set by ThemeContext) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark mode: ThemeContext adds the "dark" class to <html>.
+   Tailwind colors are CSS variables, so we only swap the few shades the app uses. */
+.dark {
+  color-scheme: dark;
+  --color-white: #1e293b;
+  --color-gray-50: #273449;
+  --color-gray-100: #0f172a;
+  --color-gray-200: #334155;
+  --color-gray-300: #475569;
+  --color-gray-500: #94a3b8;
+  --color-gray-600: #cbd5e1;
+  --color-gray-700: #e2e8f0;
+  --color-gray-800: #f1f5f9;
+  --color-gray-900: #f8fafc;
+}

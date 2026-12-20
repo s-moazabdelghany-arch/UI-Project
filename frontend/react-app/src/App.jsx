@@ -1,66 +1,47 @@
-import { useState } from 'react'
-import Sidebar from './components/Sidebar'
-import Button from './components/Button'
-import Landing from './pages/Landing'
-import AddWorkout from './pages/AddWorkout'
-import Dashboard from './pages/Dashboard'
-import Exercises from './pages/Exercises'
-import ExerciseDetail from './pages/ExerciseDetail'
-import Settings from './pages/Settings'
-import Login from './pages/Login'
-import SignUp from './pages/SignUp'
+import { lazy, Suspense, useState, useCallback } from 'react'
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import AppLayout from './components/AppLayout'
+import PageLoader from './components/PageLoader'
+import useLocalStorage from './hooks/useLocalStorage'
+import useWorkouts from './hooks/useWorkouts'
+
+const Landing = lazy(() => import('./pages/Landing'))
+const Login = lazy(() => import('./pages/Login'))
+const SignUp = lazy(() => import('./pages/SignUp'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Exercises = lazy(() => import('./pages/Exercises'))
+const ExerciseDetail = lazy(() => import('./pages/ExerciseDetail'))
+const AddWorkout = lazy(() => import('./pages/AddWorkout'))
+const Logger = lazy(() => import('./pages/Logger'))
+const History = lazy(() => import('./pages/History'))
+const Settings = lazy(() => import('./pages/Settings'))
 
 const initialRoutineExercises = [
   { id: 1, name: 'Barbell Bench Press', sets: '4', reps: '8-10', target: '80' },
   { id: 2, name: 'Pull-Ups', sets: '3', reps: 'Failure', target: 'Bodyweight' },
 ]
 
-const initialWorkouts = [
-  {
-    id: 1,
-    name: 'Upper Body Push',
-    targetMuscles: 'Chest, Shoulders & Triceps',
-    completions: 1,
-    exercises: [
-      { id: 1, name: 'Barbell Bench Press', sets: '4', reps: '8-10', target: '80' },
-      { id: 2, name: 'Incline Dumbbell Press', sets: '3', reps: '10-12', target: '28' },
-    ],
-  },
-]
-
-const standalonePages = ['landing', 'login', 'signup']
+const defaultPreferences = {
+  name: 'Adham',
+  email: 'adham@fittracker.app',
+  unit: 'kg',
+  weeklyGoal: '5',
+}
 
 export default function App() {
-  const [activePage, setActivePage] = useState('landing')
-  const [selectedExercise, setSelectedExercise] = useState(null)
+  const navigate = useNavigate()
+
+  const [currentUser, setCurrentUser] = useLocalStorage('fittrack_user', null)
+  const [preferences, setPreferences] = useLocalStorage('fittrack_prefs', defaultPreferences)
+
   const [routineExercises, setRoutineExercises] = useState(initialRoutineExercises)
-  const [workouts, setWorkouts] = useState(initialWorkouts)
-  const [currentUser, setCurrentUser] = useState(null)
 
-  const [preferences, setPreferences] = useState({
-    name: 'Adham',
-    email: 'adham@fittracker.app',
-    unit: 'kg',
-    weeklyGoal: '5',
-  })
+  const { workouts, loading, error, retry, addWorkout, editWorkout, removeWorkout, logSession } =
+    useWorkouts()
 
-  function handleOpenExerciseDetail(exercise) {
-    setSelectedExercise(exercise)
-    setActivePage('exercise-detail')
-  }
-
-  function handleSelectPage(page) {
-    setActivePage(page)
-    if (page !== 'exercise-detail') {
-      setSelectedExercise(null)
-    }
-  }
-
-  function handleQueueExercise(newExercise) {
+  const handleQueueExercise = useCallback((newExercise) => {
     setRoutineExercises((prev) => {
-      const exists = prev.some(
-        (item) => item.name.toLowerCase() === newExercise.name.toLowerCase()
-      )
+      const exists = prev.some((item) => item.name.toLowerCase() === newExercise.name.toLowerCase())
       if (exists) {
         return prev.map((item) =>
           item.name.toLowerCase() === newExercise.name.toLowerCase()
@@ -85,34 +66,7 @@ export default function App() {
         },
       ]
     })
-  }
-
-  function handleSaveWorkout(newWorkout) {
-    setWorkouts((prev) => {
-      const nextId = prev.length ? Math.max(...prev.map((w) => w.id)) + 1 : 1
-      return [
-        {
-          id: nextId,
-          name: newWorkout.name,
-          targetMuscles: newWorkout.targetMuscles,
-          completions: 0,
-          exercises: newWorkout.exercises.map((ex, idx) => ({
-            ...ex,
-            id: ex.id ?? idx + 1,
-          })),
-        },
-        ...prev,
-      ]
-    })
-  }
-
-  function handleCompleteWorkout(workoutId) {
-    setWorkouts((prev) =>
-      prev.map((w) =>
-        w.id === workoutId ? { ...w, completions: (w.completions || 0) + 1 } : w
-      )
-    )
-  }
+  }, [])
 
   function handleSavePreferences(nextPrefs) {
     setPreferences((prev) => ({ ...prev, ...nextPrefs }))
@@ -127,112 +81,119 @@ export default function App() {
         email: user.email?.trim() || prev.email,
       }))
     }
-    setActivePage('dashboard')
+    navigate('/dashboard')
   }
 
   function handleLogout() {
     setCurrentUser(null)
-    setSelectedExercise(null)
-    setActivePage('landing')
-  }
-
-  if (activePage === 'landing') {
-    return (
-      <Landing
-        onGetStarted={() => handleSelectPage('signup')}
-        onLogin={() => handleSelectPage('login')}
-        onExploreDemo={() => handleSelectPage('dashboard')}
-      />
-    )
-  }
-
-  if (activePage === 'login') {
-    return (
-      <Login
-        onSwitchToSignUp={() => handleSelectPage('signup')}
-        onBackToLanding={() => handleSelectPage('landing')}
-        onAuthSuccess={handleAuthSuccess}
-      />
-    )
-  }
-
-  if (activePage === 'signup') {
-    return (
-      <SignUp
-        onSwitchToLogin={() => handleSelectPage('login')}
-        onBackToLanding={() => handleSelectPage('landing')}
-        onAuthSuccess={handleAuthSuccess}
-      />
-    )
+    navigate('/')
   }
 
   return (
-    <div className="bg-gray-100 flex flex-col md:flex-row min-h-screen text-gray-900 font-sans">
-      {!standalonePages.includes(activePage) && (
-        <Sidebar
-          activePage={activePage === 'exercise-detail' ? 'exercises' : activePage}
-          onSelectPage={handleSelectPage}
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            currentUser ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <Landing
+                onGetStarted={() => navigate('/signup')}
+                onLogin={() => navigate('/login')}
+                onExploreDemo={() => navigate('/dashboard')}
+              />
+            )
+          }
         />
-      )}
+        <Route
+          path="/login"
+          element={
+            <Login
+              onSwitchToSignUp={() => navigate('/signup')}
+              onBackToLanding={() => navigate('/')}
+              onAuthSuccess={handleAuthSuccess}
+            />
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <SignUp
+              onSwitchToLogin={() => navigate('/login')}
+              onBackToLanding={() => navigate('/')}
+              onAuthSuccess={handleAuthSuccess}
+            />
+          }
+        />
 
-      <main className="flex-1 p-6 md:p-10 w-full max-w-4xl mx-auto">
-        <div className="flex justify-end items-center gap-2 mb-6">
-          {currentUser && (
-            <span className="text-sm text-gray-600 font-medium mr-2">
-              {currentUser.name || currentUser.email}
-            </span>
-          )}
-          <Button
-            type="button"
-            variant="secondary"
-            className="py-2 px-4 text-sm"
-            onClick={handleLogout}
-          >
-            Log Out
-          </Button>
-        </div>
+        <Route element={<AppLayout user={currentUser} onLogout={handleLogout} />}>
+          <Route
+            path="/dashboard"
+            element={
+              <Dashboard
+                workouts={workouts}
+                loading={loading}
+                error={error}
+                onRetry={retry}
+                unit={preferences.unit}
+                weeklyGoal={preferences.weeklyGoal}
+                userName={preferences.name}
+                onCompleteWorkout={logSession}
+                onDeleteWorkout={removeWorkout}
+              />
+            }
+          />
+          <Route path="/exercises" element={<Exercises onQueueExercise={handleQueueExercise} />} />
+          <Route
+            path="/exercises/:id"
+            element={<ExerciseDetail onQueueExercise={handleQueueExercise} unit={preferences.unit} />}
+          />
+          {['/add-workout', '/add-workout/:id'].map((path) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <AddWorkout
+                  routineExercises={routineExercises}
+                  setRoutineExercises={setRoutineExercises}
+                  workouts={workouts}
+                  workoutsLoading={loading}
+                  onSaveWorkout={addWorkout}
+                  onUpdateWorkout={editWorkout}
+                  unit={preferences.unit}
+                />
+              }
+            />
+          ))}
+          <Route
+            path="/log/:id"
+            element={
+              <Logger
+                workouts={workouts}
+                workoutsLoading={loading}
+                unit={preferences.unit}
+                onFinish={logSession}
+              />
+            }
+          />
+          <Route path="/history" element={<History />} />
+          <Route
+            path="/settings"
+            element={
+              <Settings
+                profileName={preferences.name}
+                profileEmail={preferences.email}
+                unit={preferences.unit}
+                weeklyGoal={preferences.weeklyGoal}
+                onSavePreferences={handleSavePreferences}
+              />
+            }
+          />
+        </Route>
 
-        {activePage === 'dashboard' && (
-          <Dashboard
-            workouts={workouts}
-            unit={preferences.unit}
-            weeklyGoal={preferences.weeklyGoal}
-            userName={preferences.name}
-            onCompleteWorkout={handleCompleteWorkout}
-          />
-        )}
-        {activePage === 'exercises' && (
-          <Exercises
-            onSelectExercise={handleOpenExerciseDetail}
-            onQueueExercise={handleQueueExercise}
-          />
-        )}
-        {activePage === 'exercise-detail' && (
-          <ExerciseDetail
-            exercise={selectedExercise}
-            onBack={() => handleSelectPage('exercises')}
-            onQueueExercise={handleQueueExercise}
-            unit={preferences.unit}
-          />
-        )}
-        {activePage === 'add-workout' && (
-          <AddWorkout
-            exercises={routineExercises}
-            setExercises={setRoutineExercises}
-            onSaveWorkout={handleSaveWorkout}
-            unit={preferences.unit}
-          />
-        )}
-        {activePage === 'settings' && (
-          <Settings
-            profileName={preferences.name}
-            profileEmail={preferences.email}
-            unit={preferences.unit}
-            weeklyGoal={preferences.weeklyGoal}
-            onSavePreferences={handleSavePreferences}
-          />
-        )}
-      </main>
-    </div>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   )
 }

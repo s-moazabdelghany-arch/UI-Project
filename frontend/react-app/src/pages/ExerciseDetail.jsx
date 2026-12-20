@@ -1,22 +1,28 @@
 import { useState } from 'react'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import FormField from '../components/FormField'
-import { sampleExercises } from '../data/exercises'
+import Loader from '../components/Loader'
+import ErrorMessage from '../components/ErrorMessage'
+import useFetch from '../hooks/useFetch'
+import { getExercise } from '../api/exercisesApi'
 
-const fallbackExercise = sampleExercises[0]
+export default function ExerciseDetail({ onQueueExercise, unit = 'kg' }) {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
 
-export default function ExerciseDetail({
-  exercise = fallbackExercise,
-  onBack,
-  onQueueExercise,
-  unit = 'kg',
-}) {
-  const activeExercise = {
-    ...fallbackExercise,
-    ...exercise,
-    steps: exercise?.steps || fallbackExercise.steps,
-    safetyTips: exercise?.safetyTips || fallbackExercise.safetyTips,
+  const {
+    data: activeExercise,
+    loading,
+    error,
+    retry,
+  } = useFetch((signal) => getExercise(id, { signal }), [id], { retries: 1, retryDelay: 300 })
+
+  function onBack() {
+    if (location.key !== 'default') navigate(-1)
+    else navigate('/exercises')
   }
 
   const [sets, setSets] = useState('4')
@@ -36,6 +42,21 @@ export default function ExerciseDetail({
     }
     setConfirmation(
       `Added "${activeExercise.name}" (${sets || '3'} sets × ${reps || '10-12'} reps @ ${weight || 0} ${unit}) to your custom routine.`
+    )
+  }
+
+  if (loading) return <Loader text="Loading exercise..." />
+
+  if (error || !activeExercise) {
+    return (
+      <div className="w-full max-w-4xl mx-auto flex flex-col gap-4">
+        <ErrorMessage message={error} onRetry={retry} />
+        {onBack && (
+          <Button type="button" variant="secondary" onClick={onBack}>
+            ← Back to Exercises
+          </Button>
+        )}
+      </div>
     )
   }
 
@@ -60,6 +81,34 @@ export default function ExerciseDetail({
           </Button>
         )}
       </div>
+
+      <Card>
+        <img
+          src={activeExercise.image}
+          alt={`${activeExercise.muscle} exercise`}
+          className="w-full h-48 object-cover rounded"
+        />
+        <h3 className="text-xl font-bold mt-4 mb-3">Video Tutorial</h3>
+        {activeExercise.video ? (
+          <iframe
+            src={activeExercise.video}
+            title={`${activeExercise.name} tutorial`}
+            allowFullScreen
+            className="w-full aspect-video rounded"
+          />
+        ) : (
+          <a
+            href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+              activeExercise.name + ' exercise form'
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="text-orange-500 font-bold hover:underline"
+          >
+            Watch tutorials for {activeExercise.name} on YouTube →
+          </a>
+        )}
+      </Card>
 
       <Card>
         <h3 className="text-xl font-bold mb-3">Execution Steps</h3>
