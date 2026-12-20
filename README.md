@@ -66,8 +66,6 @@ Demo login: `demo@fittracker.app` / `demo123`.
 - Drag-and-drop routine builder (`@dnd-kit`), optimistic UI with rollback + error toasts, persistent light/dark theme, Ctrl/Cmd + K quick search
 - Vitest + React Testing Library tests and a GitHub Actions CI workflow (`.github/workflows/ci.yml`)
 
-Live demo: Not deployed. See [deployment/README.md](deployment/README.md) for deployment instructions.
-
 ## Documents
 
 - [Bonus features](docs/Bonus-Features.md)
